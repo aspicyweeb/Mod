@@ -144,7 +144,7 @@ class Moderation(commands.Cog):
         embed.add_field(name="Moderator:", value=f"{interaction.user.mention} {emotes.get('mod', '👑')}", inline=False)
         embed.add_field(
             name="Target:",
-            value=f"{emotes.get('target_before', '▶')} {target.mention} {emotes.get('target_after', '🎯')}",
+            value=f"{emotes.get('target_before', '▶')} {target} (`{target.id}`) {emotes.get('target_after', '🎯')}",
             inline=False
         )
         if reason:
@@ -152,8 +152,10 @@ class Moderation(commands.Cog):
         if extra:
             embed.add_field(name="Details:", value=extra, inline=False)
 
+        content = target.mention
+
         try:
-            await channel.send(embed=embed)
+            await channel.send(content=content, embed=embed)
         except discord.Forbidden:
             pass
 
